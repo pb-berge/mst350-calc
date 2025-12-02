@@ -48,8 +48,9 @@
     "repeatable": false,
     "optDesign": true,
     "badges": { "collab": 0, "research": 0, "design": 1, "hero": 0 },
-    "notes": "Bonus +2XP for using both sound/music and animation."
+    "notes": "2–4XP | 1 🎨 Design Badge. Bonus +2XP for using both sound/music and animation."
   },
+
   {
     "id": "ghost",
     "unit": "Unit 2",
@@ -59,7 +60,7 @@
     "repeatable": false,
     "optDesign": true,
     "badges": { "collab": 1, "research": 0, "design": 0, "hero": 0 },
-    "notes": "Bonus +1 🎨 for facilitator; +2XP for approved titles."
+    "notes": "2–4XP | 1 🤝 Collaboration Badge. Bonus +2XP for specific titles; +1 🎨 for facilitator."
   },
   {
     "id": "horizons",
@@ -79,8 +80,10 @@
     "variableXP": false,
     "repeatable": false,
     "optDesign": false,
-    "badges": { "collab": 0, "research": 0, "design": 1, "hero": 0 }
+    "badges": { "collab": 0, "research": 0, "design": 1, "hero": 0 },
+    "notes": "3XP | 1 🎨 Design Badge for integrating multiple tools."
   },
+
   {
     "id": "friendshipfinale",
     "unit": "Unit 3",
@@ -131,16 +134,39 @@
     "optDesign": false,
     "badges": { "collab": 0, "research": 0, "design": 1, "hero": 0 }
   },
+
   {
-    "id": "pact",
-    "unit": "Eternal",
-    "title": "🙏 Pact Tactics",
-    "baseXP": 2,
+    "id": "achievementhunter",
+    "unit": "Unit 4",
+    "title": "🏅 Achievement Hunter",
+    "baseXP": 0,
+    "variableXP": true,
+    "repeatable": false,
+    "optDesign": false,
+    "badges": { "collab": 0, "research": 1, "design": 0, "hero": 0 },
+    "notes": "Bonus XP and badges based on total Play & Read Responses: 0–5 = 0XP; 6 = 2XP; 7–8 = 4XP; 9–10 = 6XP + 1 🔎; 12 = 7XP + 1 🔎 + 🥇 badge (+3XP). Applied automatically at semester end."
+  },
+  {
+    "id": "dramaticexit",
+    "unit": "Unit 4",
+    "title": "🚪 Dramatic Exit",
+    "baseXP": 3,
     "variableXP": false,
     "repeatable": false,
-    "optDesign": true,
+    "optDesign": false,
+    "badges": { "collab": 0, "research": 0, "design": 1, "hero": 0 }
+  },
+  {
+    "id": "testedtenacious",
+    "unit": "Unit 4",
+    "title": "🧪 Tested and Tenacious",
+    "baseXP": 3,
+    "variableXP": false,
+    "repeatable": false,
+    "optDesign": false,
     "badges": { "collab": 1, "research": 0, "design": 1, "hero": 0 }
   },
+
   {
     "id": "hero",
     "unit": "Eternal",
