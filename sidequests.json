@@ -96,6 +96,16 @@
   },
 
   {
+    "id": "flair",
+    "unit": "Unit 3",
+    "title": "🐦‍🔥 Flair & Flourish",
+    "baseXP": 3,
+    "variableXP": false,
+    "repeatable": false,
+    "optDesign": false,
+    "badges": { "collab": 0, "research": 0, "design": 1, "hero": 0 }
+  },
+  {
     "id": "cookies",
     "unit": "Unit 3",
     "title": "🍪 Surrender the Cookies",
@@ -124,6 +134,39 @@
     "repeatable": true,
     "optDesign": false,
     "badges": { "collab": 0, "research": 1, "design": 0, "hero": 0 }
+  },
+
+  {
+    "id": "hunter",
+    "unit": "Unit 4",
+    "title": "🏅 Achievement Hunter",
+    "baseXP": 0,
+    "variableXP": true,
+    "repeatable": false,
+    "optDesign": false,
+    "badges": { "collab": 0, "research": 0, "design": 0, "hero": 0 },
+    "notes": "0–7XP (plus +3XP for 🥇 Hero Badge at 11 responses). 6 resp: 2XP; 7–8 resp: 4XP; 9–10 resp: 6XP + 1 🔎 Research Badge; 11 resp: 7XP + 1 🔎 Research Badge + 1 🥇 Hero Badge (+3XP)."
+  },
+  {
+    "id": "exit",
+    "unit": "Unit 4",
+    "title": "🚪 Dramatic Exit",
+    "baseXP": 3,
+    "variableXP": false,
+    "repeatable": false,
+    "optDesign": false,
+    "badges": { "collab": 0, "research": 0, "design": 1, "hero": 0 }
+  },
+  {
+    "id": "finale",
+    "unit": "Unit 4",
+    "title": "🎂 It's a Friendship-Fueled-Finale Now!",
+    "baseXP": 3,
+    "variableXP": false,
+    "repeatable": false,
+    "optDesign": false,
+    "badges": { "collab": 1, "research": 0, "design": 0, "hero": 0 },
+    "notes": "3XP | 1 🍰 Friendship (Collab) Badge."
   },
 
   {
