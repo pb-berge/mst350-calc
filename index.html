@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MST 350 — XP Tracker \& Grade Planner</title>
+  <title>MST 350 — XP Tracker &amp; Grade Planner</title>
   <style>
     :root{
       --bg:#0b1020; --panel:#121939; --ink:#e7eaf6; --muted:#9aa3c7; --accent:#6fd3ff; --accent2:#b38cff; --warn:#ffd166; --bad:#ff6b6b; --good:#06d6a0;
@@ -122,7 +122,7 @@
       </section>
 
       <section class="card">
-        <h2>Side Quests & Badges</h2>
+        <h2>Side Quests &amp; Badges</h2>
         <div class="row"><label for="sideXP">Other Side Quest XP (not listed below)</label><input type="number" id="sideXP" min="0" step="1"/></div>
         <div class="row"><label for="collab">Additional Collaboration Badges (manual)</label><input type="number" id="collab" min="0" step="1"/></div>
         <div class="row"><label for="research">Additional Research Badges (manual)</label><input type="number" id="research" min="0" step="1"/></div>
@@ -139,10 +139,11 @@
             <span>🎨</span><input type="number" id="allocD" min="0" step="1" style="width:70px">
         </div>
         <div class="hint" id="sqAutoSummary">Auto from checklist: 0 XP; +0 🤝, +0 🔎, +0 🎨, +0 🦸</div>
+        <div class="hint" id="badgeSetSummary" style="margin-top:4px">Badge sets (max 1 each): 🤝 0/3 · 🔎 0/2 · 🎨 0/2 (+0 / 9 XP)</div>
       </section>
 
       <section class="card">
-        <h2>Eligibility & Attendance</h2>
+        <h2>Eligibility &amp; Attendance</h2>
         <div class="row"><label for="absences">Total absences</label><input type="number" id="absences" min="0" step="1"/></div>
         <div id="eligNote" class="hint">This planner will check if you meet the Final Boss requirements automatically!</div>
         <details style="margin-top:8px"><summary>Elligiblity for the Final Boss</summary>
@@ -408,14 +409,20 @@
       $("sqAutoSummary").textContent = `Auto from checklist: ${sqXP} XP; +${autoCollab} 🤝, +${autoResearch} 🔎, +${autoDesign} 🎨, +${autoHero} 🦸`;
 
       // Badge set bonuses use total badges (auto + manual + heroism allocation)
+      // Each badge set can only be collected once (max +3 XP per set, +9 XP total)
       const totalCollab = collabManual + autoCollab + allocC;
       const totalResearch = researchManual + autoResearch + allocR;
       const totalDesign = designManual + autoDesign + allocD;
 
-      const setsCollab = Math.floor(totalCollab / 3); // 3 → +3 XP
-      const setsResearch = Math.floor(totalResearch / 2); // 2 → +3 XP
-      const setsDesign = Math.floor(totalDesign / 2); // 2 → +3 XP
+      const setsCollab = totalCollab >= 3 ? 1 : 0;     // 3 → +3 XP (once)
+      const setsResearch = totalResearch >= 2 ? 1 : 0; // 2 → +3 XP (once)
+      const setsDesign = totalDesign >= 2 ? 1 : 0;     // 2 → +3 XP (once)
       const xpBadges = (setsCollab + setsResearch + setsDesign) * 3;
+
+      $("badgeSetSummary").textContent =
+        `Badge sets (max 1 each): 🤝 ${Math.min(totalCollab, 3)}/3${setsCollab ? ' ✅' : ''} · ` +
+        `🔎 ${Math.min(totalResearch, 2)}/2${setsResearch ? ' ✅' : ''} · ` +
+        `🎨 ${Math.min(totalDesign, 2)}/2${setsDesign ? ' ✅' : ''} (+${xpBadges} / 9 XP)`;
 
       const main = xpReads + xpMini + xpExp + xpRaids + xpMiniB + xpBoss;
       const fromSide = sideManual + sqXP + xpBadges;
@@ -445,14 +452,16 @@
       $("eligNote").textContent = note;
 
       const tips=[];
-      const baselineMax = (12*2)+(6*2)+(6*5)+(3*2)+5+15; // 92
+      const remainingSets = 3 - (setsCollab + setsResearch + setsDesign);
       tips.push(`With all Main Quests and a strong Final Boss (15 XP), you reach about 92 XP. Side Quests and badge sets bridge the rest.`);
       if(remain>0){
-        const bestBadge = 3; // per set
-        const neededSets = Math.ceil(remain / bestBadge);
-        tips.push(`You are ${remain} XP from your target. Consider completing some badge set(s), or any mix of Side Quests worth ${remain} XP.`);
+        if(remainingSets > 0){
+          tips.push(`You are ${remain} XP from your target. You can still collect up to ${remainingSets} more badge set${remainingSets===1?'':'s'} (+${remainingSets*3} XP max), or complete Side Quests worth ${remain} XP.`);
+        } else {
+          tips.push(`You are ${remain} XP from your target. You've already collected all 3 badge set bonuses, so look to Side Quests or Main Quests for the remaining ${remain} XP.`);
+        }
       } else {
-        tips.push("Hooray! You've met or exceeded your target! If you want an extra buffer for hte Final, or you're going for the class High Score, consider banking extra Side Quests!");
+        tips.push("Hooray! You've met or exceeded your target! If you want an extra buffer for the Final, or you're going for the class High Score, consider banking extra Side Quests!");
       }
       if(abs>4){ tips.push("Heads-up! You've used all four invisibility potions. Don't forget to schedule a meeting with PB if you haven't already!"); }
       if(!eligible && bossSel>0){ tips.push("You've selected Final Boss XP, but it won't count until you meet the prerequisites!"); }
